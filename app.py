@@ -72,12 +72,14 @@ if uploaded_file:
         with col2:
             st.subheader("🔎 Prediction Result")
             if confidence >= 0.5:
-                st.success(f"✅ Real Face detected ({confidence*100:.2f}% confidence)")
-                st.progress(min(int(confidence*100), 100))
+                display_conf = confidence * 100
+                st.success(f"✅ Real Face detected ({display_conf:.2f}% confidence)")
+                st.progress(min(int(display_conf), 100))
                 result = "Real"
             else:
-                st.error(f"❌ Fake Face detected ({(1-confidence)*100:.2f}% confidence)")
-                st.progress(min(int((1-confidence)*100), 100))
+                display_conf = (1 - confidence) * 100
+                st.error(f"❌ Fake Face detected ({display_conf:.2f}% confidence)")
+                st.progress(min(int(display_conf), 100))
                 result = "Fake"
 
             # ------------------------------
@@ -88,7 +90,7 @@ if uploaded_file:
 
             st.session_state.history.append({
                 "Result": result,
-                "Confidence": f"{confidence*100:.2f}%"
+                "Confidence": f"{display_conf:.2f}%"
             })
 
             # Show history right below result
